@@ -1,5 +1,5 @@
 /* Test QI : service worker versionné. Changer VERSION à chaque publication. */
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const CACHE = `test-qi-${VERSION}`;
 const CORE = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'LICENSE',
   'js/app.js', 'js/rng.js', 'js/gen.js', 'js/score.js', 'js/render.js', 'js/art.js', 'js/audio.js',

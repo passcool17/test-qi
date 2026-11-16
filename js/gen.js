@@ -5,6 +5,13 @@
 export const SIDES = [0, 3, 4, 5, 6]; // 0 = cercle
 export const DOM = { count: [1, 2, 3, 4], shape: SIDES, fill: [0, 1, 2] };
 
+/** Clé visuelle : deux cases avec la même clé se dessinent à l'identique.
+ * La rotation est ramenée à la symétrie de la forme (cercle : aucune ; polygone à n côtés : modulo 360/n). */
+export function visualKey(c) {
+  const rot = c.shape === 0 ? 0 : ((c.rot * 45) % (360 / c.shape) + 360 / c.shape) % (360 / c.shape);
+  return `${c.shape}|${c.count}|${c.fill}|${c.color}|${c.lines}|${rot}`;
+}
+
 export function genMatrix(rng, level) {
   const { R, ri, pick, shuffle } = rng;
   const nVar = [1, 1, 2, 2, 3, 2, 2, 3][level - 1];
@@ -76,6 +83,8 @@ export function genMatrix(rng, level) {
       k3.forEach((a, j) => { if ((m >> j) & 1) o[a] = alts[j]; });
       return o;
     });
+    // Six choix visuellement distincts (la bonne réponse comprise), sinon on régénère.
+    if (new Set(opts.map(visualKey)).size !== 6) continue;
     const order = shuffle([0, 1, 2, 3, 4, 5]);
     return { g, rules, opts: order.map((i) => opts[i]), ans: order.indexOf(0), level };
   }

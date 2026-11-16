@@ -5,7 +5,7 @@ import { cellSVG, polySVG, glyphSVG } from './render.js';
 import { ART } from './art.js';
 import { sfx } from './audio.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 const DEMO = new URLSearchParams(location.search).has('demo');
 const CFG = DEMO
   ? { mat: 2, ser: 2, rot: 2, matT: 30, serT: 30, rotT: 20, spanStart: 3, spanMax: 4, digitMs: 450, symSec: 6, rt: 3 }

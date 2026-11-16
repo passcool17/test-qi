@@ -6,7 +6,7 @@ Application web (PWA) en français, pensée pour le téléphone en portrait (Sam
 
 ## État
 
-Version **1.0.0**. Fonctionne hors ligne après la première visite, s’installe sur l’écran d’accueil. Toutes les données restent sur le téléphone (`localStorage`, clé `testqi.historique`).
+Version **1.0.1**. Fonctionne hors ligne après la première visite, s’installe sur l’écran d’accueil. Toutes les données restent sur le téléphone (`localStorage`, clé `testqi.historique`).
 
 ## Fonctions
 
@@ -42,7 +42,7 @@ Le code est dans `js/score.js` (calcul), `js/gen.js` (générateurs), `js/render
 
 ```bash
 npm install
-npm test          # 10 tests Node : générateurs et score
+npm test          # 12 tests Node : générateurs et score, dont un audit visuel de 16 000 matrices
 npm run test:ui   # 12 vérifications Playwright à 412x915 (parcours démo complet, historique, hors ligne, pause, effacement, 0 erreur console)
 BASE_URL=https://passcool17.github.io/test-qi npm run test:ui   # même parcours sur le site publié
 ```
@@ -50,6 +50,11 @@ BASE_URL=https://passcool17.github.io/test-qi npm run test:ui   # même parcours
 `?demo=1` (réservé aux tests, non affiché) raccourcit chaque épreuve. Captures dans `../test-qi-shots/`. `npm run icons` régénère les PNG depuis `icons/icon.svg`.
 
 À chaque publication : changer `VERSION` dans `sw.js` et `js/app.js`.
+
+## Historique des versions
+
+- **1.0.1** : matrices corrigées. Deux mauvaises réponses pouvaient se ressembler parfaitement (par exemple deux cercles qui ne diffèrent que par une rotation invisible). Chaque case a maintenant une « clé visuelle » (rotation ramenée à la symétrie de la forme) et les six choix doivent être visuellement différents. Test d'audit : 16 000 items, 0 doublon (214 avant la correction).
+- **1.0.0** : première version.
 
 ## Crédits
 

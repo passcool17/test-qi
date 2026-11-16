@@ -34,6 +34,26 @@ test('matrices: 6 options distinctes, réponse = case manquante, règles respect
   }
 });
 
+test('matrices: audit visuel de 16 000 items (graines 1-2000 × niveaux 1-8), 0 doublon', () => {
+  let items = 0;
+  for (let seed = 1; seed <= 2000; seed++) for (let lvl = 1; lvl <= 8; lvl++) {
+    const it = G.genMatrix(makeRng(seed), lvl);
+    const keys = it.opts.map(G.visualKey);
+    assert.equal(new Set(keys).size, 6, `doublon visuel matrix-seed${seed}-lvl${lvl}`);
+    assert.equal(keys.filter((k) => k === G.visualKey(it.g[2][2])).length, 1);
+    items++;
+  }
+  assert.equal(items, 16000);
+});
+
+test('clé visuelle: rotations invisibles confondues', () => {
+  const b = { count: 1, fill: 0, color: 0, lines: 0 };
+  assert.equal(G.visualKey({ ...b, shape: 0, rot: 3 }), G.visualKey({ ...b, shape: 0, rot: 0 }));
+  assert.equal(G.visualKey({ ...b, shape: 4, rot: 2 }), G.visualKey({ ...b, shape: 4, rot: 0 }));
+  assert.equal(G.visualKey({ ...b, shape: 6, rot: 4 }), G.visualKey({ ...b, shape: 6, rot: 0 }));
+  assert.notEqual(G.visualKey({ ...b, shape: 3, rot: 1 }), G.visualKey({ ...b, shape: 3, rot: 0 }));
+});
+
 test('suites: 5 options distinctes et la bonne y est', () => {
   for (let seed = 1; seed <= 400; seed++) {
     const it = G.genSeries(makeRng(seed), 1 + (seed % 8));
