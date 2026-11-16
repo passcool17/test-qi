@@ -1,0 +1,20 @@
+{
+  "name": "Test QI · L’observatoire de l’esprit",
+  "short_name": "Test QI",
+  "description": "Six épreuves générées au hasard et une estimation ludique du QI, avec marge d’erreur et historique.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1529",
+  "theme_color": "#0b1529",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#2a4678"/><stop offset=".6" stop-color="#14254a"/><stop offset="1" stop-color="#0b1529"/></radialGradient>
+    <linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dca3"/><stop offset=".5" stop-color="#d9a95b"/><stop offset="1" stop-color="#8a6230"/></linearGradient>
+    <radialGradient id="gl"><stop offset="0" stop-color="#fff3d6"/><stop offset=".3" stop-color="#f1cf8a" stop-opacity=".6"/><stop offset="1" stop-color="#f1cf8a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g transform="translate(256 256)">
+    <circle r="150" fill="none" stroke="url(#br)" stroke-width="14"/>
+    <circle r="118" fill="none" stroke="#d9a95b" stroke-opacity=".45" stroke-width="3"/>
+    <g stroke="#f1cf8a" stroke-width="6" stroke-linecap="round">
+      <path d="M0 -150V-128"/><path d="M0 150V128"/><path d="M-150 0H-128"/><path d="M150 0H128"/>
+    </g>
+    <g fill="#f6dca3">
+      <circle cx="-52" cy="-52" r="13"/><circle cx="0" cy="-52" r="13" opacity=".55"/><circle cx="52" cy="-52" r="13"/>
+      <circle cx="-52" cy="0" r="13" opacity=".55"/><circle cx="0" cy="0" r="13"/><circle cx="52" cy="0" r="13" opacity=".55"/>
+      <circle cx="-52" cy="52" r="13"/><circle cx="0" cy="52" r="13" opacity=".55"/>
+    </g>
+    <path d="M-52 -52L52 -52L0 0L-52 52" fill="none" stroke="#f1cf8a" stroke-opacity=".6" stroke-width="4"/>
+    <circle cx="52" cy="52" r="46" fill="url(#gl)"/>
+    <path d="M52 30l6 15 16 1-12 10 4 16-14-9-14 9 4-16-12-10 16-1z" fill="#fff6df"/>
+  </g>
+</svg>
