@@ -87,7 +87,7 @@ main { max-width: 560px; margin: 0 auto; padding: var(--s4) max(var(--s4), env(s
   background: rgb(11 21 41 / .97); border-bottom: 1px solid rgb(217 169 91 / .12); }
 .tb-row { display: flex; align-items: center; gap: var(--s2); }
 .tb-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.tb-title span { color: var(--muted); font-size: .8rem; } .tb-title strong { font: 600 1.05rem var(--serif); }
+.tb-title span { color: var(--muted); font-size: .8rem; } .tb-title h1 { font: 600 1.05rem var(--serif); margin: 0; }
 .stars { list-style: none; display: flex; gap: var(--s2); padding: 0; margin: var(--s2) 0 0; }
 .stars li { flex: 1; height: 22px; display: grid; place-items: center; position: relative; }
 .stars li::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgb(179 191 217 / .2); z-index: -1; }

@@ -54,7 +54,7 @@ function show(html, mount) {
     app.innerHTML = html;
     mount?.(app);
     window.scrollTo(0, 0);
-    const h = app.querySelector('h1, h2');
+    const h = app.querySelector('.stage h2') || app.querySelector('h1, h2');
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
   };
   if (document.startViewTransition && !reduceMotion.matches && !dlg.open) {
@@ -152,7 +152,7 @@ function testShell(r, t, i) {
   return `<section class="view test">
     <div class="testbar">
       <div class="tb-row">
-        <div class="tb-title"><span>Épreuve ${i + 1} sur ${TESTDEF.length}</span><strong>${t.nom}</strong></div>
+        <div class="tb-title"><span>Épreuve ${i + 1} sur ${TESTDEF.length}</span><h1>${t.nom}</h1></div>
         <button class="icon-btn" data-act="pause" aria-label="Mettre en pause">${ICON.pause}</button>
         <button class="icon-btn" data-act="quit" aria-label="Quitter le test">${ICON.close}</button>
       </div>

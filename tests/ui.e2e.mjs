@@ -57,7 +57,7 @@ const order = ['matrices', 'suites', 'rotation', 'memoire', 'symboles', 'reflexe
 const t0 = Date.now();
 while (!(await vis('.result'))) {
   assert.ok(Date.now() - t0 < 240000, 'parcours trop long');
-  const title = (await page.locator('.tb-title strong').first().textContent().catch(() => '')) || '';
+  const title = (await page.locator('.tb-title h1').first().textContent().catch(() => '')) || '';
   const id = { Matrices: 'matrices', 'Suites de nombres': 'suites', 'Rotation mentale': 'rotation', 'Mémoire des chiffres': 'memoire', 'Recherche de symboles': 'symboles', Réflexes: 'reflexes' }[title.trim()];
   const k = order.indexOf(id) + 1;
   if (await vis('#practice')) {
